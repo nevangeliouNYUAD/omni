@@ -1,0 +1,19 @@
+teleop_node:
+  ros__parameters:
+    axis_linear: #Left thumbstick
+      x: 1
+      y: 0
+    scale_linear:
+      x: 0.5 #x: 0.4296 #x:0.1
+      y: 0.5 #y:0.372   #y:0.1
+    scale_linear_turbo: #4.3323
+      x: 1.0 #x: 0.8591 #x: 0.1983
+      y: 1.0 #y: 0.7439 #y: 0.1717
+    axis_angular: #Right thumbstick
+      yaw: 3
+    scale_angular:
+      yaw: 0.5 #yaw: 2.7421
+    scale_angular_turbo:
+      yaw: 1.0 #yaw: 5.4842
+    enable_button: 4  # Left trigger button
+    enable_turbo_button: 5  # Right trigger button

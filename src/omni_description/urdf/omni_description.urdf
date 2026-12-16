@@ -1,0 +1,2937 @@
+<?xml version="1.0" ?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version:   Build Version: 1.6.9106.28851
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="omni_description">
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+      <origin xyz="0 0 0.001" rpy="0 0 0" />
+      <parent link="base_footprint"/>
+      <child link="base_link" />
+  </joint>
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.00356367897086057 -1.34826883898848E-05 0.334783756740955"
+        rpy="0 0 0" />
+      <mass
+        value="4.25624434220934" />
+      <inertia
+        ixx="0.0147912136000165"
+        ixy="4.44735794692588E-07"
+        ixz="1.04548968173572E-06"
+        iyy="0.0179642142011369"
+        iyz="2.64648370142563E-08"
+        izz="0.0197257034412555" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="Wheel1_Link">
+    <inertial>
+      <origin
+        xyz="0.0428296677437744 -0.0741831618365326 0.022792652897013"
+        rpy="0 0 0" />
+      <mass
+        value="0.903686546770987" />
+      <inertia
+        ixx="0.000382028765280247"
+        ixy="4.15620301521997E-05"
+        ixz="6.38125129399978E-06"
+        iyy="0.000334037084764817"
+        iyz="-1.1052691515158E-05"
+        izz="0.000292416179289759" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel1_Joint"
+    type="fixed">
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="Wheel1_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="Wheel_1">
+    <inertial>
+      <origin
+        xyz="-7.78303421711257E-10 2.13944126303822E-10 -7.37254701732581E-12"
+        rpy="0 0 0" />
+      <mass
+        value="0.18725854924738" />
+      <inertia
+        ixx="7.0763635349557E-05"
+        ixy="-1.01406142246248E-09"
+        ixz="1.34929126384279E-13"
+        iyy="7.05552374800813E-05"
+        iyz="-1.44988614863656E-13"
+        izz="0.00010007327425789" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel_1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel_1_RotJoint"
+    type="continuous">
+    <origin
+      xyz="0.0624999999999994 -0.108253175473055 0"
+      rpy="-1.5707963267949 0 0.523598775598301" />
+    <parent
+      link="Wheel1_Link" />
+    <child
+      link="Wheel_1" />
+    <axis
+      xyz="0 0 -1" />
+    <limit lower="-3.14" upper="3.14" effort="50.0" velocity="4.1888"/>  <!-- Effort and velocity limits -->
+  </joint>
+  <link
+    name="Wheel1_Roller_1">
+    <inertial>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000287E-08"
+        ixy="-8.27180612553028E-25"
+        ixz="-9.0989867380833E-24"
+        iyy="6.95625101000287E-08"
+        iyz="-2.64697796016969E-23"
+        izz="3.98288612629703E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel1_Roller_J1"
+    type="continuous">
+    <origin
+      xyz="-0.0151898597255021 -0.0311548670239056 0.011249999999999"
+      rpy="-1.5707963267949 0 1.11715034087798" />
+    <parent
+      link="Wheel_1" />
+    <child
+      link="Wheel1_Roller_1" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel1_Roller_2">
+    <inertial>
+      <origin
+        xyz="6.93889390390723E-18 0 -1.38777878078145E-17"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000288E-08"
+        ixy="-6.61744490042422E-24"
+        ixz="-5.79026428787119E-24"
+        iyy="6.95625101000287E-08"
+        iyz="1.77843831698901E-23"
+        izz="3.98288612629705E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel1_Roller_J2"
+    type="continuous">
+    <origin
+      xyz="-0.0338285785019346 -0.00754883131995925 0.0112499999999991"
+      rpy="1.5707963267949 0 -2.92204021373747" />
+    <parent
+      link="Wheel_1" />
+    <child
+      link="Wheel1_Roller_2" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel1_Roller_3">
+    <inertial>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000287E-08"
+        ixy="0"
+        ixz="-4.96308367531817E-24"
+        iyy="6.95625101000287E-08"
+        iyz="3.14328632770151E-23"
+        izz="3.98288612629704E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel1_Roller_J3"
+    type="continuous">
+    <origin
+      xyz="-0.0269936876891435 0.0217416283360474 0.0112499999999991"
+      rpy="1.5707963267949 0 2.46354719241646" />
+    <parent
+      link="Wheel_1" />
+    <child
+      link="Wheel1_Roller_3" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel1_Roller_4">
+    <inertial>
+      <origin
+        xyz="0 0 -1.38777878078145E-17"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000287E-08"
+        ixy="-4.65289094561078E-25"
+        ixz="8.43982718745511E-24"
+        iyy="6.95625101000287E-08"
+        iyz="1.48892510259545E-23"
+        izz="3.98288612629703E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_4.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel1_Roller_J4"
+    type="continuous">
+    <origin
+      xyz="0.000168000524475419 0.0346601984066505 0.0112499999999991"
+      rpy="1.5707963267949 0 1.56594929139081" />
+    <parent
+      link="Wheel_1" />
+    <child
+      link="Wheel1_Roller_4" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel1_Roller_5">
+    <inertial>
+      <origin
+        xyz="1.38777878078145E-17 0 -1.38777878078145E-17"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000278E-08"
+        ixy="4.96308367531817E-24"
+        ixz="4.24343654239703E-22"
+        iyy="6.95625101000278E-08"
+        iyz="6.61744490042422E-24"
+        izz="3.98288612629686E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_5.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_5.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel1_Roller_J5"
+    type="continuous">
+    <origin
+      xyz="0.0272031809166001 0.0214789321378809 0.0112499999999991"
+      rpy="1.5707963267949 0 0.668351390365163" />
+    <parent
+      link="Wheel_1" />
+    <child
+      link="Wheel1_Roller_5" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel1_Roller_6">
+    <inertial>
+      <origin
+        xyz="-1.38777878078145E-17 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000287E-08"
+        ixy="6.61744490042422E-24"
+        ixz="3.97873874638006E-22"
+        iyy="6.95625101000287E-08"
+        iyz="1.32348898008484E-23"
+        izz="3.98288612629703E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_6.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_6.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel1_Roller_J6"
+    type="continuous">
+    <origin
+      xyz="0.033753811234783 -0.00787640812104697 0.0112499999999991"
+      rpy="1.5707963267949 0 -0.229246510660495" />
+    <parent
+      link="Wheel_1" />
+    <child
+      link="Wheel1_Roller_6" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel1_Roller_7">
+    <inertial>
+      <origin
+        xyz="6.93889390390723E-18 0 -6.93889390390723E-18"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000283E-08"
+        ixy="3.30872245021211E-24"
+        ixz="-4.17726209339279E-22"
+        iyy="6.95625101000283E-08"
+        iyz="-1.15805285757424E-23"
+        izz="3.98288612629696E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_7.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_7.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel1_Roller_J7"
+    type="continuous">
+    <origin
+      xyz="0.0148871332409256 -0.0313006524153465 0.0112499999999991"
+      rpy="-1.5707963267949 0 2.01474824190364" />
+    <parent
+      link="Wheel_1" />
+    <child
+      link="Wheel1_Roller_7" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel1_Roller_8">
+    <inertial>
+      <origin
+        xyz="0 -2.77555756156289E-17 6.93889390390723E-18"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000283E-08"
+        ixy="-6.97933641841617E-25"
+        ixz="-4.06481722887386E-22"
+        iyy="6.95625101000283E-08"
+        iyz="1.15805285757424E-23"
+        izz="3.98288612629695E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_8.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_8.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel1_Roller_J8"
+    type="continuous">
+    <origin
+      xyz="-0.000168000524417008 -0.0346601984065589 -0.0112500000000007"
+      rpy="-1.5707963267949 0 1.56594929139082" />
+    <parent
+      link="Wheel_1" />
+    <child
+      link="Wheel1_Roller_8" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel1_Roller_9">
+    <inertial>
+      <origin
+        xyz="-6.93889390390723E-18 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000287E-08"
+        ixy="3.30872245021211E-24"
+        ixz="-4.39232905265658E-22"
+        iyy="6.95625101000287E-08"
+        iyz="4.13590306276514E-24"
+        izz="3.98288612629703E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_9.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_9.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel1_Roller_J9"
+    type="continuous">
+    <origin
+      xyz="-0.0272031809165418 -0.0214789321377893 -0.0112500000000007"
+      rpy="-1.5707963267949 0 0.668351390365163" />
+    <parent
+      link="Wheel_1" />
+    <child
+      link="Wheel1_Roller_9" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel1_Roller_10">
+    <inertial>
+      <origin
+        xyz="-1.38777878078145E-17 2.77555756156289E-17 -6.93889390390723E-18"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.9562510100028E-08"
+        ixy="-1.65436122510606E-24"
+        ixz="2.48154183765908E-24"
+        iyy="6.9562510100028E-08"
+        iyz="-2.8951321439356E-24"
+        izz="3.98288612629691E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_10.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_10.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel1_Roller_J10"
+    type="continuous">
+    <origin
+      xyz="-0.033753811234725 0.00787640812113814 -0.0112500000000007"
+      rpy="-1.5707963267949 0 -0.229246510660495" />
+    <parent
+      link="Wheel_1" />
+    <child
+      link="Wheel1_Roller_10" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel1_Roller_11">
+    <inertial>
+      <origin
+        xyz="2.77555756156289E-17 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000283E-08"
+        ixy="4.13590306276514E-24"
+        ixz="1.57164316385075E-23"
+        iyy="6.95625101000284E-08"
+        iyz="-4.96308367531817E-24"
+        izz="3.98288612629696E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_11.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_11.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel1_Roller_J11"
+    type="continuous">
+    <origin
+      xyz="-0.0148871332408679 0.0313006524154381 -0.0112500000000006"
+      rpy="1.5707963267949 0 -1.12684441168615" />
+    <parent
+      link="Wheel_1" />
+    <child
+      link="Wheel1_Roller_11" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="Wheel1_Roller_12">
+    <inertial>
+      <origin
+        xyz="1.38777878078145E-17 0 -6.93889390390723E-18"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000281E-08"
+        ixy="-1.65436122510606E-24"
+        ixz="-1.81979734761666E-23"
+        iyy="6.95625101000281E-08"
+        iyz="-4.96308367531817E-24"
+        izz="3.98288612629691E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_12.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_12.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel1_Roller_J12"
+    type="continuous">
+    <origin
+      xyz="0.0151898597255603 0.0311548670239975 -0.0112500000000006"
+      rpy="-1.5707963267949 0 -2.02444231271181" />
+    <parent
+      link="Wheel_1" />
+    <child
+      link="Wheel1_Roller_12" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel1_Roller_13">
+    <inertial>
+      <origin
+        xyz="-1.38777878078145E-17 0 -1.38777878078145E-17"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000287E-08"
+        ixy="-3.30872245021211E-24"
+        ixz="-4.46677530778635E-22"
+        iyy="6.95625101000288E-08"
+        iyz="1.65436122510606E-24"
+        izz="3.98288612629703E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_13.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_13.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel1_Roller_J13"
+    type="continuous">
+    <origin
+      xyz="0.033828578501993 0.0075488313200511 -0.0112500000000006"
+      rpy="-1.5707963267949 0 -2.92204021373745" />
+    <parent
+      link="Wheel_1" />
+    <child
+      link="Wheel1_Roller_13" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel1_Roller_14">
+    <inertial>
+      <origin
+        xyz="6.93889390390723E-18 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.9562510100028E-08"
+        ixy="3.30872245021211E-24"
+        ixz="-4.16899028726726E-22"
+        iyy="6.9562510100028E-08"
+        iyz="1.73707928636136E-23"
+        izz="3.98288612629691E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_14.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel1_Roller_14.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel1_Roller_J14"
+    type="continuous">
+    <origin
+      xyz="0.0269936876892019 -0.0217416283359556 -0.0112500000000006"
+      rpy="-1.5707963267949 0 2.46354719241648" />
+    <parent
+      link="Wheel_1" />
+    <child
+      link="Wheel1_Roller_14" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel2_Link">
+    <inertial>
+      <origin
+        xyz="0.0428296679861038 0.0741831606597841 0.0227926521477506"
+        rpy="0 0 0" />
+      <mass
+        value="0.903686531440682" />
+      <inertia
+        ixx="0.000382028788854889"
+        ixy="-4.15620299508413E-05"
+        ixz="6.38128243610665E-06"
+        iyy="0.000334037075085861"
+        iyz="1.10526652749818E-05"
+        izz="0.000292416194493181" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel2_Joint"
+    type="fixed">
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="Wheel2_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="Wheel2">
+    <inertial>
+      <origin
+        xyz="-7.78330219628016E-10 2.13946201033099E-10 -7.37188088351104E-12"
+        rpy="0 0 0" />
+      <mass
+        value="0.187258549247379" />
+      <inertia
+        ixx="7.0763635349557E-05"
+        ixy="-1.01406142245958E-09"
+        ixz="1.34929572810832E-13"
+        iyy="7.05552374800813E-05"
+        iyz="-1.4498860065974E-13"
+        izz="0.00010007327425789" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel_2_RotJoint"
+    type="continuous">
+    <origin
+      xyz="0.0624999999999993 0.108253175473055 0"
+      rpy="-1.5707963267949 0 2.6179938779915" />
+    <parent
+      link="Wheel2_Link" />
+    <child
+      link="Wheel2" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel2_Roller_1">
+    <inertial>
+      <origin
+        xyz="-1.73472347597681E-18 0 -6.93889390390723E-18"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000278E-08"
+        ixy="2.36565448152829E-24"
+        ixz="-9.92616735063774E-24"
+        iyy="6.95625101000278E-08"
+        iyz="2.35971094835696E-25"
+        izz="3.98288612629687E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel2_Roller_J1"
+    type="continuous">
+    <origin
+      xyz="-0.0151898597255288 -0.0311548670239035 0.0112499999999999"
+      rpy="-1.57079632679488 0 1.11715034087798" />
+    <parent
+      link="Wheel2" />
+    <child
+      link="Wheel2_Roller_1" />
+    <axis
+      xyz="0 0 -1" />
+    <limit lower="-3.14" upper="3.14" effort="50.0" velocity="4.1888"/>  <!-- Effort and velocity limits -->
+  </joint>
+  <link
+    name="Wheel2_Roller_2">
+    <inertial>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000279E-08"
+        ixy="7.49034993282552E-25"
+        ixz="4.96308367531773E-24"
+        iyy="6.95625101000278E-08"
+        iyz="-7.06519206568275E-24"
+        izz="3.98288612629688E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel2_Roller_J2"
+    type="continuous">
+    <origin
+      xyz="-0.0338285785019612 -0.00754883131995718 0.0112500000000001"
+      rpy="-1.57079632679489 0 0.219552439852327" />
+    <parent
+      link="Wheel2" />
+    <child
+      link="Wheel2_Roller_2" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel2_Roller_3">
+    <inertial>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000294E-08"
+        ixy="2.3876644470553E-24"
+        ixz="6.29118516144277E-37"
+        iyy="6.95625101000294E-08"
+        iyz="-2.52272966466109E-23"
+        izz="3.98288612629717E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel2_Roller_J3"
+    type="continuous">
+    <origin
+      xyz="-0.0269936876891701 0.0217416283360494 0.0112500000000001"
+      rpy="-1.5707963267949 0 -0.67804546117333" />
+    <parent
+      link="Wheel2" />
+    <child
+      link="Wheel2_Roller_3" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel2_Roller_4">
+    <inertial>
+      <origin
+        xyz="0 0 -5.96311194867027E-18"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000283E-08"
+        ixy="-1.28951474469707E-24"
+        ixz="-6.30725217071764E-24"
+        iyy="6.95625101000282E-08"
+        iyz="-5.81975917782504E-24"
+        izz="3.98288612629695E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_4.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel2_Roller_J4"
+    type="continuous">
+    <origin
+      xyz="0.00016800052444879 0.0346601984066526 0.0112499999999997"
+      rpy="-1.57079632679491 0 -1.57564336219899" />
+    <parent
+      link="Wheel2" />
+    <child
+      link="Wheel2_Roller_4" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel2_Roller_5">
+    <inertial>
+      <origin
+        xyz="1.38777878078145E-17 2.77555756156289E-17 -6.93889390390723E-18"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000286E-08"
+        ixy="2.88989682124085E-24"
+        ixz="-4.28479557302469E-22"
+        iyy="6.95625101000286E-08"
+        iyz="-6.64977025790748E-24"
+        izz="3.982886126297E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_5.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_5.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel2_Roller_J5"
+    type="continuous">
+    <origin
+      xyz="0.0272031809165735 0.0214789321378829 0.0112499999999994"
+      rpy="-1.57079632679491 0 -2.47324126322463" />
+    <parent
+      link="Wheel2" />
+    <child
+      link="Wheel2_Roller_5" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel2_Roller_6">
+    <inertial>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.9562510100029E-08"
+        ixy="-2.55018561780729E-25"
+        ixz="-3.97873874638006E-22"
+        iyy="6.9562510100029E-08"
+        iyz="-1.73631297423142E-23"
+        izz="3.98288612629709E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_6.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_6.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel2_Roller_J6"
+    type="continuous">
+    <origin
+      xyz="0.0337538112347564 -0.0078764081210449 0.0112499999999993"
+      rpy="-1.57079632679489 0 2.9123461429293" />
+    <parent
+      link="Wheel2" />
+    <child
+      link="Wheel2_Roller_6" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel2_Roller_7">
+    <inertial>
+      <origin
+        xyz="0 1.38777878078145E-17 -1.04083408558608E-17"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000283E-08"
+        ixy="-3.15702138590101E-24"
+        ixz="-4.26825196077362E-22"
+        iyy="6.95625101000283E-08"
+        iyz="-5.9061325122034E-24"
+        izz="3.98288612629695E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_7.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_7.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel2_Roller_J7"
+    type="continuous">
+    <origin
+      xyz="0.014887133240899 -0.0313006524153445 0.0112499999999995"
+      rpy="-1.57079632679489 0 2.01474824190364" />
+    <parent
+      link="Wheel2" />
+    <child
+      link="Wheel2_Roller_7" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel2_Roller_8">
+    <inertial>
+      <origin
+        xyz="3.46944695195361E-18 2.77555756156289E-17 -6.45100292628875E-18"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000283E-08"
+        ixy="-8.51159637171843E-25"
+        ixz="-4.10242809735089E-22"
+        iyy="6.95625101000283E-08"
+        iyz="1.18719559147476E-24"
+        izz="3.98288612629696E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_8.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_8.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel2_Roller_J8"
+    type="continuous">
+    <origin
+      xyz="-0.000168000524443947 -0.0346601984065568 -0.01125"
+      rpy="-1.57079632679488 0 1.56594929139082" />
+    <parent
+      link="Wheel2" />
+    <child
+      link="Wheel2_Roller_8" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel2_Roller_9">
+    <inertial>
+      <origin
+        xyz="-3.46944695195361E-18 0 -6.93889390390723E-18"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000278E-08"
+        ixy="1.56935829366554E-23"
+        ixz="-4.40060085878217E-22"
+        iyy="6.95625101000278E-08"
+        iyz="-3.58401596129785E-24"
+        izz="3.98288612629686E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_9.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_9.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel2_Roller_J9"
+    type="continuous">
+    <origin
+      xyz="-0.0272031809165688 -0.0214789321377872 -0.0112499999999997"
+      rpy="-1.57079632679489 0 0.668351390365163" />
+    <parent
+      link="Wheel2" />
+    <child
+      link="Wheel2_Roller_9" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel2_Roller_10">
+    <inertial>
+      <origin
+        xyz="0 0 -6.93889390390723E-18"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000281E-08"
+        ixy="-2.39091963820115E-25"
+        ixz="2.4815418376595E-24"
+        iyy="6.95625101000281E-08"
+        iyz="1.26917797349276E-23"
+        izz="3.98288612629692E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_10.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_10.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel2_Roller_J10"
+    type="continuous">
+    <origin
+      xyz="-0.0337538112347519 0.0078764081211402 -0.0112499999999996"
+      rpy="-1.5707963267949 0 -0.229246510660495" />
+    <parent
+      link="Wheel2" />
+    <child
+      link="Wheel2_Roller_10" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel2_Roller_11">
+    <inertial>
+      <origin
+        xyz="0 0 -6.93889390390723E-18"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000283E-08"
+        ixy="-6.48127516823994E-25"
+        ixz="-1.48892510259544E-23"
+        iyy="6.95625101000283E-08"
+        iyz="3.17080237426831E-23"
+        izz="3.98288612629696E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_11.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_11.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel2_Roller_J11"
+    type="continuous">
+    <origin
+      xyz="-0.0148871332408949 0.0313006524154401 -0.0112499999999998"
+      rpy="-1.57079632679491 0 -1.12684441168615" />
+    <parent
+      link="Wheel2" />
+    <child
+      link="Wheel2_Roller_11" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel2_Roller_12">
+    <inertial>
+      <origin
+        xyz="0 2.77555756156289E-17 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000278E-08"
+        ixy="-9.54227347149148E-26"
+        ixz="-8.27180612553168E-24"
+        iyy="6.95625101000278E-08"
+        iyz="2.79359031286671E-23"
+        izz="3.98288612629687E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_12.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_12.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel2_Roller_J12"
+    type="continuous">
+    <origin
+      xyz="0.0151898597255334 0.0311548670239995 -0.0112500000000002"
+      rpy="-1.57079632679491 0 -2.02444231271181" />
+    <parent
+      link="Wheel2" />
+    <child
+      link="Wheel2_Roller_12" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel2_Roller_13">
+    <inertial>
+      <origin
+        xyz="0 0 -1.38777878078145E-17"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000283E-08"
+        ixy="-2.29709872816394E-24"
+        ixz="-4.40887266490764E-22"
+        iyy="6.95625101000283E-08"
+        iyz="5.89415280397671E-25"
+        izz="3.98288612629695E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_13.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_13.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel2_Roller_J13"
+    type="continuous">
+    <origin
+      xyz="0.033828578501966 0.00754883132005317 -0.0112500000000005"
+      rpy="-1.5707963267949 0 -2.92204021373745" />
+    <parent
+      link="Wheel2" />
+    <child
+      link="Wheel2_Roller_13" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel2_Roller_14">
+    <inertial>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000287E-08"
+        ixy="4.19104392131535E-26"
+        ixz="-3.98701055250559E-22"
+        iyy="6.95625101000287E-08"
+        iyz="-9.95639443121306E-24"
+        izz="3.98288612629704E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_14.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel2_Roller_14.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel2_Roller_J14"
+    type="continuous">
+    <origin
+      xyz="0.026993687689175 -0.0217416283359535 -0.0112500000000004"
+      rpy="-1.57079632679489 0 2.46354719241648" />
+    <parent
+      link="Wheel2" />
+    <child
+      link="Wheel2_Roller_14" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel3_Link">
+    <inertial>
+      <origin
+        xyz="-0.0856593364317567 2.85282716476112E-10 0.0227926527585129"
+        rpy="0 0 0" />
+      <mass
+        value="0.903686540583663" />
+      <inertia
+        ixx="0.000310041229889415"
+        ixy="-5.46724899510784E-12"
+        ixz="-1.27625368156656E-05"
+        iyy="0.000406024617722788"
+        iyz="1.91714965622458E-11"
+        izz="0.000292416177036347" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel3_Joint"
+    type="fixed">
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="Wheel3_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="Wheel3">
+    <inertial>
+      <origin
+        xyz="-7.78327860495587E-10 2.13946353688765E-10 -7.37193639466227E-12"
+        rpy="0 0 0" />
+      <mass
+        value="0.187258549247379" />
+      <inertia
+        ixx="7.07636353495571E-05"
+        ixy="-1.01406142246171E-09"
+        ixz="1.34929153489333E-13"
+        iyy="7.05552374800814E-05"
+        iyz="-1.44988619453914E-13"
+        izz="0.00010007327425789" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel_3_RotJoint"
+    type="continuous">
+    <origin
+      xyz="-0.125 0 0"
+      rpy="-1.5707963267949 0 -1.5707963267949" />
+    <parent
+      link="Wheel3_Link" />
+    <child
+      link="Wheel3" />
+    <axis
+      xyz="0 0 -1" />
+    <limit lower="-3.14" upper="3.14" effort="50.0" velocity="4.1888"/>  <!-- Effort and velocity limits -->
+  </joint>
+  <link
+    name="Wheel3_Roller_1">
+    <inertial>
+      <origin
+        xyz="-3.46944695195361E-18 1.38777878078145E-17 -6.93889390390723E-18"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000283E-08"
+        ixy="0"
+        ixz="-4.96308367531817E-24"
+        iyy="6.95625101000283E-08"
+        iyz="-3.14328632770151E-23"
+        izz="3.98288612629696E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel3_Roller_J1"
+    type="continuous">
+    <origin
+      xyz="-0.0151898597255265 -0.0311548670239034 0.0112499999999997"
+      rpy="-1.5707963267949 0 1.11715034087798" />
+    <parent
+      link="Wheel3" />
+    <child
+      link="Wheel3_Roller_1" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel3_Roller_2">
+    <inertial>
+      <origin
+        xyz="6.93889390390723E-18 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000281E-08"
+        ixy="-4.96308367531817E-24"
+        ixz="7.44462551297725E-24"
+        iyy="6.95625101000281E-08"
+        iyz="-2.10931056201022E-23"
+        izz="3.98288612629692E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel3_Roller_J2"
+    type="continuous">
+    <origin
+      xyz="-0.033828578501959 -0.00754883131995702 0.0112499999999997"
+      rpy="-1.5707963267949 0 0.219552439852327" />
+    <parent
+      link="Wheel3" />
+    <child
+      link="Wheel3_Roller_2" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel3_Roller_3">
+    <inertial>
+      <origin
+        xyz="-2.77555756156289E-17 1.38777878078145E-17 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000281E-08"
+        ixy="-1.65436122510606E-24"
+        ixz="-7.44462551297725E-24"
+        iyy="6.95625101000281E-08"
+        iyz="-1.40620704134015E-23"
+        izz="3.98288612629692E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel3_Roller_J3"
+    type="continuous">
+    <origin
+      xyz="-0.0269936876891679 0.0217416283360496 0.0112499999999997"
+      rpy="-1.5707963267949 0 -0.678045461173331" />
+    <parent
+      link="Wheel3" />
+    <child
+      link="Wheel3_Roller_3" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel3_Roller_4">
+    <inertial>
+      <origin
+        xyz="-1.38777878078145E-17 0 -6.93889390390723E-18"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.9562510100028E-08"
+        ixy="-2.90805684100674E-24"
+        ixz="-5.93243595565375E-24"
+        iyy="6.9562510100028E-08"
+        iyz="-1.81979734761666E-23"
+        izz="3.98288612629691E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_4.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel3_Roller_J4"
+    type="continuous">
+    <origin
+      xyz="0.000168000524451019 0.0346601984066527 0.0112499999999997"
+      rpy="-1.5707963267949 0 -1.57564336219899" />
+    <parent
+      link="Wheel3" />
+    <child
+      link="Wheel3_Roller_4" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel3_Roller_5">
+    <inertial>
+      <origin
+        xyz="2.77555756156289E-17 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000283E-08"
+        ixy="1.65436122510606E-24"
+        ixz="-4.25170834852256E-22"
+        iyy="6.95625101000284E-08"
+        iyz="-1.57164316385075E-23"
+        izz="3.98288612629698E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_5.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_5.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel3_Roller_J5"
+    type="continuous">
+    <origin
+      xyz="0.0272031809165757 0.0214789321378831 0.0112499999999997"
+      rpy="-1.5707963267949 0 -2.47324126322463" />
+    <parent
+      link="Wheel3" />
+    <child
+      link="Wheel3_Roller_5" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel3_Roller_6">
+    <inertial>
+      <origin
+        xyz="6.93889390390723E-18 2.77555756156289E-17 -6.93889390390723E-18"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000281E-08"
+        ixy="3.30872245021211E-24"
+        ixz="-4.04904909844707E-22"
+        iyy="6.95625101000281E-08"
+        iyz="-5.79026428787119E-24"
+        izz="3.98288612629691E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_6.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_6.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel3_Roller_J6"
+    type="continuous">
+    <origin
+      xyz="0.0337538112347586 -0.00787640812104475 0.0112499999999997"
+      rpy="-1.5707963267949 0 2.9123461429293" />
+    <parent
+      link="Wheel3" />
+    <child
+      link="Wheel3_Roller_6" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel3_Roller_7">
+    <inertial>
+      <origin
+        xyz="1.38777878078145E-17 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000287E-08"
+        ixy="4.96308367531817E-24"
+        ixz="-4.30961099140127E-22"
+        iyy="6.95625101000287E-08"
+        iyz="-1.48892510259545E-23"
+        izz="3.98288612629703E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_7.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_7.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel3_Roller_J7"
+    type="continuous">
+    <origin
+      xyz="0.0148871332409012 -0.0313006524153443 0.0112499999999997"
+      rpy="-1.5707963267949 0 2.01474824190364" />
+    <parent
+      link="Wheel3" />
+    <child
+      link="Wheel3_Roller_7" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel3_Roller_8">
+    <inertial>
+      <origin
+        xyz="-3.46944695195361E-18 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000287E-08"
+        ixy="1.57681304267921E-24"
+        ixz="-4.09958466399523E-22"
+        iyy="6.95625101000287E-08"
+        iyz="6.61744490042422E-24"
+        izz="3.98288612629703E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_8.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_8.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel3_Roller_J8"
+    type="continuous">
+    <origin
+      xyz="-0.000168000524441409 -0.0346601984065567 -0.0112500000000001"
+      rpy="-1.5707963267949 0 1.56594929139082" />
+    <parent
+      link="Wheel3" />
+    <child
+      link="Wheel3_Roller_8" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel3_Roller_9">
+    <inertial>
+      <origin
+        xyz="-6.93889390390723E-18 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000288E-08"
+        ixy="6.61744490042422E-24"
+        ixz="-4.39232905265658E-22"
+        iyy="6.95625101000288E-08"
+        iyz="-1.98523347012727E-23"
+        izz="3.98288612629705E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_9.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_9.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel3_Roller_J9"
+    type="continuous">
+    <origin
+      xyz="-0.0272031809165662 -0.0214789321377871 -0.0112500000000001"
+      rpy="-1.5707963267949 0 0.668351390365163" />
+    <parent
+      link="Wheel3" />
+    <child
+      link="Wheel3_Roller_9" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel3_Roller_10">
+    <inertial>
+      <origin
+        xyz="0 0 -6.93889390390723E-18"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000287E-08"
+        ixy="4.96308367531817E-24"
+        ixz="-7.44462551297725E-24"
+        iyy="6.95625101000287E-08"
+        iyz="1.03397576569128E-23"
+        izz="3.98288612629703E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_10.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_10.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel3_Roller_J10"
+    type="continuous">
+    <origin
+      xyz="-0.0337538112347494 0.00787640812114036 -0.0112500000000001"
+      rpy="-1.5707963267949 0 -0.229246510660495" />
+    <parent
+      link="Wheel3" />
+    <child
+      link="Wheel3_Roller_10" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel3_Roller_11">
+    <inertial>
+      <origin
+        xyz="-1.38777878078145E-17 0 -6.93889390390723E-18"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000283E-08"
+        ixy="1.24077091882954E-23"
+        ixz="-1.48892510259545E-23"
+        iyy="6.95625101000283E-08"
+        iyz="-1.65436122510606E-23"
+        izz="3.98288612629696E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_11.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_11.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel3_Roller_J11"
+    type="continuous">
+    <origin
+      xyz="-0.0148871332408923 0.0313006524154403 -0.01125"
+      rpy="-1.5707963267949 0 -1.12684441168615" />
+    <parent
+      link="Wheel3" />
+    <child
+      link="Wheel3_Roller_11" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel3_Roller_12">
+    <inertial>
+      <origin
+        xyz="0 2.77555756156289E-17 -1.38777878078145E-17"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000288E-08"
+        ixy="-8.27180612553028E-25"
+        ixz="-1.98523347012727E-23"
+        iyy="6.95625101000288E-08"
+        iyz="-1.48892510259545E-23"
+        izz="3.98288612629704E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_12.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_12.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel3_Roller_J12"
+    type="continuous">
+    <origin
+      xyz="0.0151898597255359 0.0311548670239997 -0.01125"
+      rpy="-1.5707963267949 0 -2.02444231271181" />
+    <parent
+      link="Wheel3" />
+    <child
+      link="Wheel3_Roller_12" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel3_Roller_13">
+    <inertial>
+      <origin
+        xyz="0 0 -1.38777878078145E-17"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000279E-08"
+        ixy="3.30872245021211E-24"
+        ixz="-4.51640614453953E-22"
+        iyy="6.95625101000279E-08"
+        iyz="-4.54949336904165E-24"
+        izz="3.98288612629687E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_13.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_13.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel3_Roller_J13"
+    type="continuous">
+    <origin
+      xyz="0.0338285785019686 0.00754883132005332 -0.01125"
+      rpy="-1.5707963267949 0 -2.92204021373745" />
+    <parent
+      link="Wheel3" />
+    <child
+      link="Wheel3_Roller_13" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Wheel3_Roller_14">
+    <inertial>
+      <origin
+        xyz="0 2.77555756156289E-17 -6.93889390390723E-18"
+        rpy="0 0 0" />
+      <mass
+        value="0.00227862280014974" />
+      <inertia
+        ixx="6.95625101000287E-08"
+        ixy="-1.65436122510606E-24"
+        ixz="-4.10281583826302E-22"
+        iyy="6.95625101000287E-08"
+        iyz="-1.65436122510606E-24"
+        izz="3.98288612629704E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_14.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Wheel3_Roller_14.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wheel3_Roller_J14"
+    type="continuous">
+    <origin
+      xyz="0.0269936876891775 -0.0217416283359534 -0.0112500000000001"
+      rpy="-1.5707963267949 0 2.46354719241648" />
+    <parent
+      link="Wheel3" />
+    <child
+      link="Wheel3_Roller_14" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Pendulum_Cross_1">
+    <inertial>
+      <origin
+        xyz="-0.00605307856959482 0.000533251516830091 1.52948490841229E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.0319895860105788" />
+      <inertia
+        ixx="2.00556963784985E-06"
+        ixy="-9.63147474768562E-10"
+        ixz="-3.81560925465712E-10"
+        iyy="2.52019459124935E-06"
+        iyz="-3.32558703115969E-09"
+        izz="2.32565405320509E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Pendulum_Cross_1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Pendulum_Cross_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Pendulum_Joint_1"
+    type="revolute">
+    <origin
+      xyz="0 0 0.454829999999906"
+      rpy="-1.5707963267949 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="Pendulum_Cross_1" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.2"
+      upper="0.2"
+      effort="0"
+      velocity="1.0" />
+    <!-- Joint dynamics for passive behavior -->
+    <dynamics 
+      damping="0.1" 
+      friction="0.1"/>  <!-- Passive damping and friction to allow inherent movement -->
+  </joint>
+  <link
+    name="Pendulum_Cross_2">
+    <inertial>
+      <origin
+        xyz="-6.45903591322222E-16 -0.489491764262344 -0.000284833566417785"
+        rpy="0 0 0" />
+      <mass
+        value="0.205977587412141" />
+      <inertia
+        ixx="0.00963901971997001"
+        ixy="7.04606312632219E-18"
+        ixz="8.67361737988404E-19"
+        iyy="5.62868140321846E-05"
+        iyz="8.74118094964726E-07"
+        izz="0.00963686946220231" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Pendulum_Cross_2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.917647058823529 0 0.250980392156863 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Pendulum_Cross_2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Pendulum_Joint_2"
+    type="revolute">
+    <origin
+      xyz="0 0 0"
+      rpy="0 -1.57079631189374 0" />
+    <parent
+      link="Pendulum_Cross_1" />
+    <child
+      link="Pendulum_Cross_2" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.2"
+      upper="0.2"
+      effort="0"
+      velocity="1.0" />
+    <!-- Joint dynamics for passive behavior -->
+    <dynamics 
+      damping="0.1" 
+      friction="0.1"/>  <!-- Passive damping and friction to allow inherent movement -->
+  </joint>
+  <link
+    name="Pendulum_EE">
+    <inertial>
+      <origin
+        xyz="-1.93225014648459E-13 9.24884764510033E-16 6.3504757008559E-14"
+        rpy="0 0 0" />
+      <mass
+        value="0.866447698624378" />
+      <inertia
+        ixx="0.000446052690549946"
+        ixy="0"
+        ixz="2.40741243048404E-35"
+        iyy="0.000446052690549946"
+        iyz="9.62964972193618E-35"
+        izz="0.000446052690549946" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Pendulum_EE.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.686274509803922 0.658823529411765 0.63921568627451 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Pendulum_EE.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Pendulum_EE_joint"
+    type="fixed">
+    <origin
+      xyz="0 -1.0125 0"
+      rpy="0 -1.57079631189374 3.14159265358979" />
+    <parent
+      link="Pendulum_Cross_2" />
+    <child
+      link="Pendulum_EE" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="FCU_link">
+    <inertial>
+      <origin
+        xyz="0.00146089428654558 -5.69037962589786E-05 -5.69037962589786E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.153778472387907" />
+      <inertia
+        ixx="0.000115913850565195"
+        ixy="-5.86523283676553E-08"
+        ixz="4.15923228042895E-07"
+        iyy="0.000129204467481662"
+        iyz="8.28259403901281E-11"
+        izz="0.000239595611236824" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/FCU_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/FCU_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="FCU_joint"
+    type="fixed">
+    <origin
+      xyz="0 0 0.199704434948139"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="FCU_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="LiDar_Link">
+    <inertial>
+      <origin
+        xyz="-7.82701522873723E-05 -1.9200341079992E-06 -0.00619932572554444"
+        rpy="0 0 0" />
+      <mass
+        value="0.868526099336252" />
+      <inertia
+        ixx="0.00108788065975089"
+        ixy="-9.10265855746939E-10"
+        ixz="8.45541384494809E-08"
+        iyy="0.00109355720574829"
+        iyz="-6.83060468663089E-08"
+        izz="0.00127947033983377" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/LiDar_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/LiDar_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="LiDar_Joint"
+    type="fixed">
+    <origin
+      xyz="0 0 0.35819"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="LiDar_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="Realsense_Link">
+    <inertial>
+      <origin
+        xyz="-0.00111199990257491 2.7833215941464E-05 -0.0125996879650138"
+        rpy="0 0 0" />
+      <mass
+        value="0.123576487193398" />
+      <inertia
+        ixx="1.11717559939996E-05"
+        ixy="-3.96587183751507E-09"
+        ixz="-1.10627766525485E-06"
+        iyy="7.52644472337107E-05"
+        iyz="-2.00515613768852E-08"
+        izz="7.44973465978039E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Realsense_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://omni_description/meshes/Realsense_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Realsense_Joint"
+    type="fixed">
+    <origin
+      xyz="0.0656896099999362 0 0.0816399999999062"
+      rpy="-1.5707963267949 0 -1.5707963267949" />
+    <parent
+      link="LiDar_Link" />
+    <child
+      link="Realsense_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+</robot>

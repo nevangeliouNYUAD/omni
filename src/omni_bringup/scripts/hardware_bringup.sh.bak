@@ -1,0 +1,213 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+
+SESSION="omni"
+
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+current_dir="$script_dir"
+config_file="$script_dir/../config/hardware_config.yaml"
+
+# ---------------------------------------------------
+# Parse YAML booleans
+# ---------------------------------------------------
+
+get_yaml_bool() {
+    local key="$1"
+    grep "^${key}:" "$config_file" | awk '{print tolower($2)}'
+}
+
+HAVE_PENDULUM=$(get_yaml_bool "HAVE_PENDULUM")
+HAVE_VELODYNE=$(get_yaml_bool "HAVE_VELODYNE")
+HAVE_REALSENSE=$(get_yaml_bool "HAVE_REALSENSE")
+HAVE_PIXHAWK=$(get_yaml_bool "HAVE_PIXHAWK")
+HAVE_VICON=$(get_yaml_bool "HAVE_VICON")
+
+echo "================================="
+echo "Hardware configuration:"
+echo "PENDULUM  : $HAVE_PENDULUM"
+echo "VELODYNE  : $HAVE_VELODYNE"
+echo "REALSENSE : $HAVE_REALSENSE"
+echo "PIXHAWK   : $HAVE_PIXHAWK"
+echo "vicon   : $HAVE_VICON"
+echo "================================="
+
+echo ""
+echo "============= TMUX HELP ================="
+echo "Detach session      : Ctrl+b then d"
+echo "Move between panes  : Ctrl+b + arrow key"
+echo "Zoom current pane   : Ctrl+b then z"
+echo "Kill current pane   : Ctrl+b then x"
+echo ""
+echo "Reattach later      : tmux attach -t omni"
+echo ""
+echo "List tmux sessions  : tmux ls"
+echo ""
+echo "Kill everything     : tmux kill-session -t omni"
+echo "========================================="
+echo ""
+
+
+
+# ---------------------------------------------------
+# Kill existing session if already running
+# ---------------------------------------------------
+
+tmux has-session -t "$SESSION" 2>/dev/null && {
+    echo "Killing existing tmux session: $SESSION"
+    tmux kill-session -t "$SESSION"
+}
+
+# ---------------------------------------------------
+# Create tmux session
+# ---------------------------------------------------
+
+tmux new-session -d -s "$SESSION" -n bringup
+
+gnome-terminal -- bash -c "tmux attach-session -t '$SESSION'; exec bash" &
+
+sleep 2
+
+# ---------------------------------------------------
+# Pane 0 : Core robot
+# ---------------------------------------------------
+
+tmux send-keys -t "$SESSION:0.0" \
+"cd '$current_dir' && ./omni_bringup3.sh" C-m
+
+sleep 5
+
+PANE_INDEX=1
+
+# ---------------------------------------------------
+# Pendulum
+# ---------------------------------------------------
+
+if [[ "$HAVE_PENDULUM" == "true" ]]; then
+
+    echo "Launching pendulum..."
+
+    tmux split-window -t "$SESSION:0" -h
+
+    tmux send-keys -t "$SESSION:0.$PANE_INDEX" \
+    "cd '$current_dir' && ./pendulum_bringup.sh" C-m
+
+    sleep 15
+
+    ((PANE_INDEX++))
+fi
+
+# ---------------------------------------------------
+# Robot description
+# ---------------------------------------------------
+
+tmux split-window -t "$SESSION:0" -v
+
+tmux send-keys -t "$SESSION:0.$PANE_INDEX" \
+"cd '$current_dir' && ./omni_desc_bringup.sh" C-m
+
+sleep 3
+
+((PANE_INDEX++))
+
+# # ---------------------------------------------------
+# # Pixhawk / IMU
+# # ---------------------------------------------------
+
+if [[ "$HAVE_PIXHAWK" == "true" ]]; then
+
+    echo "Launching Pixhawk HIGHRES IMU..."
+
+    tmux split-window -t "$SESSION:0" -v
+
+    tmux send-keys -t "$SESSION:0.$PANE_INDEX" \
+    "cd '$current_dir' && ./highres_imu_bringup.sh" C-m
+
+    sleep 3
+
+    ((PANE_INDEX++))
+fi
+
+# # ---------------------------------------------------
+# # Velodyne
+# # ---------------------------------------------------
+
+if [[ "$HAVE_VELODYNE" == "true" ]]; then
+
+    echo "Launching Velodyne..."
+
+    tmux split-window -t "$SESSION:0" -v
+
+    tmux send-keys -t "$SESSION:0.$PANE_INDEX" \
+    "cd '$current_dir' && ./velodyne_bringup.sh" C-m
+
+    sleep 3
+
+    ((PANE_INDEX++))
+fi
+
+# # ---------------------------------------------------
+# # Realsense
+# # ---------------------------------------------------
+
+if [[ "$HAVE_REALSENSE" == "true" ]]; then
+
+    echo "Launching Realsense..."
+
+    tmux split-window -t "$SESSION:0" -v
+
+    tmux send-keys -t "$SESSION:0.$PANE_INDEX" \
+    "cd '$current_dir' && ./realsense_bringup.sh" C-m
+
+    sleep 3
+
+    ((PANE_INDEX++))
+fi
+
+# # ---------------------------------------------------
+# # MoCap
+# # ---------------------------------------------------
+
+if [[ "$HAVE_VICON" == "true" ]]; then
+
+    echo "Launching vicon..."
+
+    tmux split-window -t "$SESSION:0" -h
+
+    tmux send-keys -t "$SESSION:0.$PANE_INDEX" \
+    "cd '$current_dir' && ./mocap_bringup.sh" C-m
+
+    sleep 5
+
+    ((PANE_INDEX++))
+fi
+
+# # ---------------------------------------------------
+# # Robot localization
+# # ---------------------------------------------------
+
+echo "Launching robot localization..."
+
+tmux split-window -t "$SESSION:0" -v
+
+tmux send-keys -t "$SESSION:0.$PANE_INDEX" \
+"cd '$current_dir' && ./robot_localization.sh" C-m
+
+sleep 3
+
+((PANE_INDEX++))
+
+
+# ---------------------------------------------------
+# Arrange panes nicely
+# ---------------------------------------------------
+
+tmux select-layout -t "$SESSION:0" tiled
+
+echo "All enabled hardware launched."
+
+# ---------------------------------------------------
+# Attach to session 
+# ---------------------------------------------------
+
+tmux attach-session -t "$SESSION"

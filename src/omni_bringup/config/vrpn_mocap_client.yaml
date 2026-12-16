@@ -1,0 +1,9 @@
+/vrpn_mocap/client_node:
+  ros__parameters:
+    server: 192.168.1.2
+    port: 3883
+    frame_id: map
+    update_freq: 100.0
+    refresh_freq: 1.0
+    multi_sensor: false
+    use_vrpn_timestamps: true
